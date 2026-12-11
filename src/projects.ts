@@ -1,11 +1,10 @@
 // ── Project data ──────────────────────────────────────────────
 // Images: importate in App.tsx come asset statici Vite.
-// Le seconde immagini placeholder sono segnaposto espliciti:
-// sostituirle con screenshot reali del prodotto.
 
 export type ProjectData = {
   num: string;
   type: { it: string; en: string };
+  period?: { it: string; en: string };
   title: string;
   link: string;
   role: { it: string; en: string };
@@ -20,6 +19,7 @@ export const projects: ProjectData[] = [
   {
     num: '01',
     type: { it: 'Cliente', en: 'Client' },
+    period: { it: 'Mag – Nov 2025', en: 'May – Nov 2025' },
     title: 'Pannone Rent & Assicurazioni',
     link: 'https://www.pannone-rent-assicurazioni.it/',
     role: {
@@ -32,12 +32,12 @@ export const projects: ProjectData[] = [
       en: "The company needed a web portal to present their rental and insurance services, handle quote and booking requests, and update content independently without relying on external developers.",
     },
     solution: {
-      it: 'Ho realizzato il sito completo e un CMS proprietario che permette al cliente di gestire tutti i contenuti dal pannello amministrativo. Il sistema include flussi email per preventivi e prenotazioni, autenticazione con registrazione dei tentativi di accesso e integrazione di Google Maps.',
-      en: 'I built the complete website and a custom CMS that lets the client manage all content from an admin panel. The system includes email flows for quotes and bookings, authentication with access attempt logging, and Google Maps integration.',
+      it: 'Ho realizzato il sito completo e un CMS proprietario che permette al cliente di gestire tutti i contenuti dal pannello amministrativo. Il sistema include flussi email per preventivi e prenotazioni, autenticazione con registrazione dei tentativi di accesso, ottimizzazione SEO e integrazione di Google Maps.',
+      en: 'I built the complete website and a custom CMS that lets the client manage all content from an admin panel. The system includes email flows for quotes and bookings, authentication with access attempt logging, SEO optimisation and Google Maps integration.',
     },
     contribution: {
-      it: 'Ho gestito lo sviluppo tecnico dall\'architettura al deploy e ho coordinato un team multidisciplinare di quattro professionisti, organizzando workflow, priorità e scadenze. Ho inoltre formato il cliente sull\'utilizzo della piattaforma.',
-      en: 'I managed the technical development from architecture to deployment and coordinated a multidisciplinary team of four professionals, organising workflow, priorities and deadlines. I also trained the client on how to use the platform.',
+      it: 'Ho gestito lo sviluppo tecnico dall\'architettura al deploy e ho coordinato un team multidisciplinare di quattro professionisti, organizzando workflow, priorità e scadenze. Ho inoltre curato gli aspetti SEO e formato il cliente sull\'utilizzo della piattaforma.',
+      en: 'I managed the technical development from architecture to deployment and coordinated a multidisciplinary team of four professionals, organising workflow, priorities and deadlines. I also handled SEO aspects and trained the client on how to use the platform.',
     },
     decisions: {
       it: [
@@ -57,6 +57,7 @@ export const projects: ProjectData[] = [
   {
     num: '02',
     type: { it: 'Cliente', en: 'Client' },
+    period: { it: 'Nov 2024 – Feb 2025', en: 'Nov 2024 – Feb 2025' },
     title: 'Fulmine Intimo & Biancheria',
     link: 'https://www.fulmineintimoebiancheria.it/',
     role: {
@@ -94,6 +95,7 @@ export const projects: ProjectData[] = [
   {
     num: '03',
     type: { it: 'Cliente', en: 'Client' },
+    period: { it: 'Mag – Ago 2025', en: 'May – Aug 2025' },
     title: 'Matteo Di Giovanni — Portfolio',
     link: 'https://www.matteodigiov.com/',
     role: {
@@ -123,6 +125,44 @@ export const projects: ProjectData[] = [
         'Database-driven project management to allow updates without touching the code',
         'Media asset optimisation to reduce page weight',
         'Visual fidelity to the client\'s mockups as the primary requirement',
+      ],
+    },
+  },
+  {
+    num: '04',
+    type: { it: 'Progetto personale · Alpha', en: 'Personal project · Alpha' },
+    period: { it: 'In corso', en: 'Ongoing' },
+    title: 'VitaDomestica',
+    link: 'https://vitadomestica.altervista.org/',
+    role: {
+      it: 'Sviluppatore Full-Stack',
+      en: 'Full-Stack Developer',
+    },
+    stack: ['PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS', 'JSON API', 'Client-side OCR'],
+    context: {
+      it: 'Progetto personale in fase alpha e sviluppo attivo nato per centralizzare la gestione quotidiana della casa: task, calendario, dispensa, spesa, pasti, ricette e spese condivise in un\'unica web application multiutente.',
+      en: 'Personal project in active alpha development built to centralise everyday household management: tasks, calendar, pantry, shopping list, meals, recipes and shared expenses in a single multi-user web application.',
+    },
+    solution: {
+      it: 'Web application PHP/MySQL con gestione multi-casa basata su ruoli e permessi, autenticazione sicura e dashboard personalizzabile. Integra API JSON asincrone per aggiornamenti reattivi e OCR client-side per l\'acquisizione rapida dei dati.',
+      en: 'PHP/MySQL web application featuring multi-home management with roles and permissions, secure authentication and a customisable dashboard. Integrates asynchronous JSON APIs for responsive updates and client-side OCR for quick data capture.',
+    },
+    contribution: {
+      it: 'Progettazione e sviluppo full-stack end-to-end dell\'intera applicazione, dal modello dati relazionale multi-casa all\'interfaccia utente, con particolare attenzione alla sicurezza applicativa.',
+      en: 'End-to-end full-stack design and development of the entire application, from the multi-home relational data model to the user interface, with strong focus on application security.',
+    },
+    decisions: {
+      it: [
+        'Architettura multi-casa con controllo granulare di ruoli e permessi per gestire più nuclei e utenti',
+        'Protezioni dedicate contro vulnerabilità CSRF, XSS e SQL injection',
+        'API JSON asincrone per interazioni fluide senza ricaricamenti completi di pagina',
+        'OCR eseguito lato client per ridurre il carico sul server e velocizzare l\'inserimento dati',
+      ],
+      en: [
+        'Multi-home architecture with granular role and permission control for multiple households and users',
+        'Dedicated protections against CSRF, XSS and SQL injection vulnerabilities',
+        'Asynchronous JSON APIs for smooth interactions without full page reloads',
+        'Client-side OCR to reduce server load and speed up data entry',
       ],
     },
   },

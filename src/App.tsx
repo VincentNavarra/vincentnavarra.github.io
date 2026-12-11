@@ -38,6 +38,9 @@ import demofulmine from "./assets/projects/fulmine_demo.webp";
 import logomdg from "./assets/projects/mdg.webp";
 import dettagliomdg from "./assets/projects/mdg_dettaglio.webp";
 import demomdg from "./assets/projects/mdg_demo.webp";
+import logovitadomestica from "./assets/projects/vitadomestica.webp";
+import dettagliovitadomestica from "./assets/projects/vitadomestica_dettaglio.webp";
+import demovitadomestica from "./assets/projects/vitadomestica_demo.webp";
 
 // ── Lang Context ──────────────────────────────────────────────
 const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({
@@ -586,6 +589,7 @@ const projectImages = [
   [logopannone, dettagliopannone, demopannone],
   [logofulmine, dettagliofulmine, demofulmine],
   [logomdg, dettagliomdg, demomdg],
+  [logovitadomestica, dettagliovitadomestica, demovitadomestica],
 ];
 
 // ── Case Study Overlay ────────────────────────────────────────
@@ -670,7 +674,7 @@ const CaseStudyOverlay = ({
         {/* Title area */}
         <div style={{ marginBottom: "2.5rem" }}>
           <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.62rem", color: "rgba(240,236,227,0.3)", letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: "0.6rem" }}>
-            {project.type[lang]}
+            {project.type[lang]}{project.period ? ` · ${project.period[lang]}` : ""}
           </p>
           <h2 style={{
             fontFamily: "'Playfair Display',serif",
@@ -872,7 +876,7 @@ const ProjectCard = ({
                   fontFamily: "'DM Sans',sans-serif", fontSize: "clamp(0.52rem,0.9vw,0.68rem)",
                   fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase",
                   color: "rgba(240,236,227,0.35)", marginBottom: "0.3rem",
-                }}>{project.type[lang]}</p>
+                }}>{project.type[lang]}{project.period ? ` · ${project.period[lang]}` : ""}</p>
                 <h3 style={{
                   fontFamily: "'DM Sans',sans-serif",
                   fontSize: "clamp(0.88rem,1.8vw,1.3rem)",
@@ -1273,11 +1277,12 @@ const About = () => {
 
 // ── Skills ────────────────────────────────────────────────────
 const skillIcons: React.ReactNode[] = [
-  <Globe  size={13} strokeWidth={1.4} />,   // Web Development
-  <Database    size={13} strokeWidth={1.4} />,   // Database & Dati
-  <ShieldCheck size={13} strokeWidth={1.4} />,   // Qualità & Sicurezza
-  <Building2   size={13} strokeWidth={1.4} />,   // Sviluppo Aziendale
-  <Wrench      size={13} strokeWidth={1.4} />,   // Strumenti
+  <Globe  size={13} strokeWidth={1.4} />,      // Web Development
+  <Database    size={13} strokeWidth={1.4} />, // Database & Dati
+  <ShieldCheck size={13} strokeWidth={1.4} />, // Qualità & Sicurezza
+  <Building2   size={13} strokeWidth={1.4} />, // Sviluppo Aziendale
+  <Wrench      size={13} strokeWidth={1.4} />, // Strumenti
+  <Code2       size={13} strokeWidth={1.4} />, // Altri Linguaggi & Design
 ];
 
 const Skills = () => {
@@ -1739,6 +1744,14 @@ const Experience = () => {
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", alignItems: "center" }}>
+          {/* Lingue */}
+          <span className="exp-tag">
+            <Globe size={11} strokeWidth={1.4} style={{ color: "rgba(176,111,216,0.55)" }} />
+            {lang === "it"
+              ? "Lingue — Italiano (madrelingua), Inglese (C1/C2), Francese (B1)"
+              : "Languages — Italian (native), English (C1/C2), French (B1)"}
+          </span>
+
           {/* EIPASS */}
           <span className="exp-tag">
             <BadgeCheck size={11} strokeWidth={1.4} style={{ color: "rgba(176,111,216,0.55)" }} />
@@ -1915,7 +1928,8 @@ const Contact = () => {
 
   const links = [
     { label: t.contact.email[lang], href: "mailto:vincent.navarra0806@gmail.com" },
-    { label: t.contact.linkedin[lang], href: "https://www.linkedin.com/in/vincent-navarra-31a397302/" },
+    { label: t.contact.github[lang], href: "https://github.com/vincentnavarra" },
+    { label: t.contact.linkedin[lang], href: "https://www.linkedin.com/in/vincent-navarra/" },
   ];
 
   return (
@@ -2020,7 +2034,8 @@ const Footer = () => {
   const { lang } = useLang();
 
   const socialLinks = [
-    ["LinkedIn", "https://www.linkedin.com/in/vincent-navarra-31a397302/"],
+    ["GitHub", "https://github.com/vincentnavarra"],
+    ["LinkedIn", "https://www.linkedin.com/in/vincent-navarra/"],
   ];
 
   return (
