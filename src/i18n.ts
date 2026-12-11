@@ -20,4 +20,3 @@ export const t = {
     // Contact
     contact: { label: { it: 'Contatti', en: 'Contact' }, heading1: { it: 'Hai un progetto', en: 'Got a project' }, heading2: { it: 'in mente?', en: 'in mind?' }, email: { it: 'Email', en: 'Email' }, github: { it: 'GitHub', en: 'GitHub' }, linkedin: { it: 'LinkedIn', en: 'LinkedIn' }, phone: { it: 'Telefono', en: 'Phone' }, copyright: { it: 'Tutti i diritti riservati', en: 'All rights reserved' }, },
 } as const;
-export function tr<T extends Record<Lang, string>>(obj: T, lang: Lang): string { return obj[lang]; }

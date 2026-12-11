@@ -60,8 +60,3 @@ img {
 ::-webkit-scrollbar-thumb {
   background: #333;
 }
-
-/* Nasconde il logo Spline */
-spline-viewer::part(logo) {
-  display: none !important;
-}
